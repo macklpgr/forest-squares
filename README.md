@@ -18,7 +18,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean derives the contradiction for real vector labels from the concrete coefficient equations on the eight-vertex graph. The abstract graph interpretation, derivation from polynomial differentiation and minimality at eight remain written arguments. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean derives the contradiction for real vector labels from the concrete coefficient equations on the eight-vertex graph. The extension below supplies the graph interpretation and derives the equations from the polynomial identity. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Lean proves Theorem 1. Wagner’s prescribed-support identity fails on the eight-vertex, eighteen-edge graph and its simple supergraphs on the same vertices, even with arbitrary real inner product space labels. The minimality computation at seven remains separate. The result leaves negative correlation and unrestricted sums of squares open.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 

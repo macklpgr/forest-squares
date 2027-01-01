@@ -1,0 +1,54 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/Obstruction.lean
+'ForestSquares.one_edge' depends on axioms: [propext, Classical.choice]
+'ForestSquares.two_edges' depends on axioms: [propext, Classical.choice]
+'ForestSquares.middle' depends on axioms: [propext, Classical.choice]
+'ForestSquares.terminal_deficits' depends on axioms: [propext, Classical.choice]
+'ForestSquares.size_and_markings' does not depend on any axioms
+'ForestSquares.contradiction' does not depend on any axioms
+Checking supplement/Coefficients.lean
+'ForestSquares.Direct.graph_data' depends on axioms: [propext, Classical.choice]
+'ForestSquares.Direct.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.mem_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.terms_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.matches_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.diagonal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.saturated_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.reversal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.seven_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestGraph.lean
+'ForestSquares.Direct.forest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestEdges.lean
+Checking extension/ForestCycles.lean
+'ForestSquares.Direct.oneCycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestPolynomial.lean
+Checking extension/ForestExtraction.lean
+'ForestSquares.Direct.expansion_of_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_gram_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestSupport.lean
+'ForestSquares.Direct.family_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestEncoding.lean
+'ForestSquares.Direct.witness_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestRestriction.lean
+'ForestSquares.Direct.restrict_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestSquaresGraph.lean
+'ForestSquares.Direct.no_vector_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestTheorem.lean
+'ForestSquares.Direct.witness_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.forest_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.cycleOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_scalar_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_wagner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.failure_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.eight_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.complete_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestCoordinates.lean
+'ForestSquares.Direct.no_supported_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ForestWeights.lean
+'ForestSquares.Direct.failure_on_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.three_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.simultaneous_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
