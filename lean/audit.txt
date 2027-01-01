@@ -1,0 +1,6 @@
+'ForestSquares.one_edge' depends on axioms: [propext, Classical.choice]
+'ForestSquares.two_edges' depends on axioms: [propext, Classical.choice]
+'ForestSquares.middle' depends on axioms: [propext, Classical.choice]
+'ForestSquares.terminal_deficits' depends on axioms: [propext, Classical.choice]
+'ForestSquares.size_and_markings' does not depend on any axioms
+'ForestSquares.contradiction' does not depend on any axioms

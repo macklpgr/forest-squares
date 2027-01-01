@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={An eight-vertex obstruction to Wagner's forest identity},pdfauthor={Mack Grenfell},pdfsubject={Spanning forests, sums of squares and negative correlation},linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape An eight-vertex obstruction to Wagner's forest identity}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\ef}{\{e,f\}}
+\newcommand{\A}{\mathcal A}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.02}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries An eight-vertex obstruction to\\[1pt]Wagner's forest identity\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+Wagner proposed a signed expansion of the Rayleigh difference of
+the spanning forest polynomial. We give a simple graph on eight
+vertices and eighteen edges for which the expansion is impossible.
+Seven coefficient comparisons force an odd cycle of sign reversals.
+The same obstruction rules out squared norms with arbitrary vector
+coefficients on the prescribed support. Eight vertices are necessary.
+The question of pairwise negative correlation for spanning forests remains open.
+\par\endgroup
+
+\section{The identity}
+
+Give each edge $g$ of a finite graph $G$ an indeterminate $w_g$.
+Write $w^A=\prod_{g\in A}w_g$ and
+$F=\sum_A w^A$, summing over all acyclic edge sets, including
+the empty set. For distinct marked edges $e,f$ let
+\[
+   \Delta_{ef}F=(\partial_e F)(\partial_f F)-F\partial_e\partial_f F.
+\]
+This polynomial is independent of $w_e,w_f$ by multiaffinity.
+If a forest is drawn with probability proportional to $w^A$ at
+positive weights, the covariance of the two edge indicators is
+$-w_e w_f\Delta_{ef}F/F^2$.
+
+Wagner's proposal, stated by Erickson
+\cite[Conjecture~2.2]{erickson}, would give $\Delta_{ef}F\ge0$.
+For $S\subseteq E(G)\setminus\ef$, let $\A(S)$ consist of forests $A$
+avoiding $e,f$ such that $A\cup\ef$ has a unique cycle $C_A$, with
+$S\cup\ef\subseteq C_A$. The proposed identity is
+\begin{equation}\label{eq:w}
+  \Delta_{ef}F=\sum_S w^S
+    \left(\sum_{A\in\A(S)} c(S,C_A)\, w^{A\setminus S}\right)^2,
+    \qquad c(S,C_A)\in\{-1,1\}.
+\end{equation}
+Erickson proved the identity for series-parallel graphs
+\cite[Theorem~1.2]{erickson} and reported a computation for
+every simple graph through seven vertices
+\cite[Theorem~5.3.1]{thesis}.
+
+\begin{theorem}\label{thm:main}
+There is a simple graph on eight vertices with eighteen edges
+and two disjoint marked edges for which \eqref{eq:w} fails.
+It still fails if the square is replaced by a squared Euclidean norm
+and each $c(S,C_A)$ by an arbitrary real vector $v(S,A)$, even
+allowing dependence on the entire forest.
+\end{theorem}
+
+In particular $K_8$ fails, since setting other weights to zero
+restricts any identity to a subgraph. We give an elementary proof
+of the obstruction and a separate reproducible check of the sharp
+order. The restriction to the displayed monomial supports is essential
+to the argument.
+
+\section{Reading coefficients}
+
+Suppose the squared-norm identity holds. We first show that its
+vectors have norm one and depend only on $S$ and $C_A$.
+In a coefficient of $(w^R)^2 w^D$, for disjoint $R,D$, all edges
+of $R$ must lie in both forests on either side. None can be selected
+in $S$. Thus for $R$ a forest we can delete unused edges and
+contract $R$, retaining edge labels. In the applications the marked
+edges survive as nonloops. A cycle through both markers in a contracted
+unicyclic subgraph lifts uniquely, since its passage through each
+contracted tree is forced. On the right we keep the original vector
+labels under this correspondence.
+
+\topic{Normalization}
+For $A\in\A(S)$ choose $R=A\setminus S$ and $D=S$. After
+contraction only the cycle on $S\cup\ef$ remains, up to isolated
+vertices. Its Rayleigh difference is $\prod_{g\in S}w_g(1+w_g)$,
+by subtracting the full-cycle monomial from the product of the
+$1+w_g$ over the cycle. This also works for two parallel markers.
+The coefficient of $w^S$ is one. On the right both forests must
+use all of $S$, giving $\|v(S,A)\|^2=1$.
+
+If $g$ extends $A$ to a larger eligible forest with the same cycle,
+use the same $R$ but take $D=S\cup\{g\}$. The extra edge is a bridge
+and multiplies the difference by $(1+w_g)^2$. The coefficient gives
+$2=2\langle v(S,A),v(S,A\cup\{g\})\rangle$. The unit vectors are equal.
+Deleting off-cycle edges one at a time gives the claimed dependence.
+We henceforth write $v(S,C)$.
+
+\topic{Suppression}
+If a marked edge of weight $z$ is subdivided into a marked edge
+of weight $z$ and an ordinary edge of weight $t$, the new forest
+polynomial is
+\[
+       (1+z+t)F\bigl(zt/(1+z+t)\bigr).
+\]
+Indeed only taking both edges links the two original endpoints.
+Writing $F=F_0+zF_1$ shows that the Rayleigh difference with the
+other marker is multiplied by $t(1+t)$. Thus the coefficient
+linear in $t$ recovers the old difference.
+On the right both cycles must pass through the degree-two vertex.
+For a linear contribution in $t$ its edge must therefore be
+selected in the common set. Suppression is bijective on the terms,
+with the vectors still indexed by the expanded cycles and expanded
+common set. We may repeat this operation.
+
+\topic{Two adjacent markers}
+Suppose $e,f$ form a two-edge path from $A$ to $B$ through a
+degree-two vertex. In the graph left after removing that vertex
+let $Z$ count all forests and $T$ those linking $A$ to $B$, with
+their weights. Then
+\[
+ F=(1+w_e+w_f)Z+w_e w_f(Z-T),\qquad \Delta_{ef}F=ZT.
+\]
+Each eligible forest now has a unique $A$--$B$ path, and its
+vector can be indexed by that path with the two markers understood.
+
+\section{The cost of reversing a chain}
+
+We use the coefficient in which every ordinary edge in the
+remaining graph occurs once. In $ZT$ this counts
+partitions into red and blue forests with blue linking $A$ to $B$.
+On the right it counts ordered pairs of forests that both link
+$A$ to $B$ and cover all ordinary edges. Their common edges must
+be precisely the intersection of their two paths. Indeed an
+edge in both forests must be selected to occur only once, and a
+selected edge must belong to both paths. Each pair contributes
+the inner product of its two vectors with this common selection.
+
+\topic{A single detour}
+Suppose two distinct paths agree except for a single detour,
+with two internally disjoint arms of lengths $p,q\ge1$. Restrict
+the graph to their union and the markers. Blue must take the
+common tails and one whole arm, and any proper subset of the other.
+This gives $2^p+2^q-2$ colourings. On the right, if both paths
+use the same arm, the unused arm must be split into two nonempty
+parts. These choices contribute $2^p+2^q-4$ by normalization.
+The two remaining orders give twice the scalar product for the
+distinct paths, which is therefore $+1$. By deletion this comparison
+applies inside a larger graph whenever the pair has this form.
+
+\topic{Opposite traversals}
+Take four links $Ax,Ay,Bx,By$ and a chain of $k\ge1$ edges
+from $x$ to $y$ with fresh internal vertices. The four paths are
+\[
+ X=AxB,\quad Y=AyB,\quad P=Ax\cdots yB,\quad Q=Ay\cdots xB.
+\]
+Every distinct pair except $P,Q$ differs by one detour. Write
+$s$ for the scalar product for $P,Q$ with the entire chain selected.
+
+If the chain is not all blue, blue must take a short path and
+cannot take all four links. This gives six choices per chain
+colouring, including the all-red chain. For an all-blue chain,
+blue must take just one link at each end. The coefficient on
+the left is $6(2^k-1)+4=6\cdot2^k-2$.
+
+On the right, for $X,X$ the two links at $y$ must split between
+the forests, and neither forest may take the entire chain. The
+same holds with $X,Y$ interchanged. For $P,P$ or $Q,Q$ either
+remaining link would close a cycle. For $X,Y$ the chain splits
+freely. For a short and a long path, the unused link must go to
+the short path. Including both orders gives
+\[
+\begin{array}{c|ccccc}
+ \text{paths}&X,X\text{ or }Y,Y&P,P\text{ or }Q,Q&X,Y&
+       \text{short, long}& P,Q\\ \hline
+ \text{contribution}&4(2^k-2)&0&2\cdot2^k&8&2s
+\end{array}
+\]
+The sum is $6\cdot2^k+2s$, forcing $s=-1$.
+
+\topic{A marked middle edge}
+There is one more comparison. On the complete graph with vertices
+$A,B,x,y$ take markers $AB,xy$. For the coefficient of the four
+other links, the product of the first derivatives counts two
+ordered splittings into perfect matchings. Each forest with one
+marker needs two links, one at each endpoint of the other marker.
+The subtracted product counts four ways to place one link with
+both markers and leave three links to form a tree. Thus the
+coefficient is $-2$. On the right the only possibilities are
+the two orders of the two disjoint perfect matchings. The
+scalar product for the two cycles is again $-1$.
+
+\section{Seven reversals}
+
+The vertices are $u,v,a_0,a_1,b_0,b_1,c_0,c_1$. Mark
+$e=uv$ and $f=c_0c_1$, and fix
+$S=\{a_0a_1,b_0b_1\}$. A word on $a,b,c$, each used once,
+encodes a path from $u$ to $v$. For $a$ traverse $a_0a_1$
+in that order, and for $\bar a$ traverse it backwards, with
+the same convention for $b,c$. Join successive letters by direct
+edges, including connections to $u,v$. Close the path by $e$
+and call the resulting cycle $C(w)$. Our graph is the union of
+the seven cycles in the following closed walk, whose last word
+repeats the first.
+\begin{equation}\label{eq:words}
+\begin{aligned}
+ abc&\longrightarrow \bar b\bar a c
+    \longrightarrow \bar b\bar c a
+    \longrightarrow cba\\
+    &\longrightarrow \bar c ba
+    \longrightarrow \bar c\bar b a
+    \longrightarrow \bar c\bar b\bar a
+    \longrightarrow abc .
+\end{aligned}
+\end{equation}
+There are fourteen distinct connectors in addition to the three
+letter edges and $e$. Every step reverses a nonempty interval of
+letters and flips the orientations in that interval.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For consecutive words restrict to the union of their cycles.
+Take the two common connectors as $R$ and give all other
+unmarked edges exponent one. Contract $R$ as in Section~2.
+The reversed interval becomes a chain from $x$ to $y$.
+The unchanged parts become two tails, ending at $A$ and $B$,
+possibly of length zero. The four connectors that changed are
+exactly $Ax,Ay,Bx,By$. The marker $e$ closes the route along
+the tails.
+
+If $f$ is in the reversed chain, suppress every unmarked
+chain edge in series with $f$, and the tails in series with $e$.
+This gives the marked middle-edge comparison. If $f$ is on a
+tail, suppress every unmarked tail edge in series with $e$
+or $f$. The markers then form a two-edge path from $A$ to $B$,
+and we have the opposite traversals of Section~3. In both cases
+the selection after lifting is exactly $S$. The two original
+vectors have inner product $-1$, so each is the negative of
+the other. Along \eqref{eq:words} a unit vector therefore equals
+its own negative.
+\end{proof}
+
+\section{The seven-vertex check}
+
+For completeness we give the sign rule and a finite check of
+minimality independent of the earlier computation.
+It suffices to consider $K_7$ with adjacent or disjoint markers,
+by deletion. Orient $e$ once and for all. Traverse $C$ minus $e$
+from its initial to its terminal vertex. On this path select
+$S\cup\{f\}$. For each nonempty component of the selection,
+use the reference orientation from its smaller endpoint to its
+larger endpoint in a fixed numbering of the vertices. Order the
+components by their least vertex. Use as $c(S,C)$ the sign of
+the permutation in which the traversal encounters these components,
+multiplied by $-1$ for each component traversed backwards.
+
+The following exhaustive check uses exact integers. Number
+the nineteen unmarked edges from $0$ to $18$ and encode a
+subset $D$ by $h(D)=\sum_{i\in D}3^i$. Build four lists $L_J$,
+one for each $J\subseteq\ef$. For each subset $D$ append
+$h(D)$ to $L_J$ if $D\cup J$ is acyclic. If $D$ is accepted
+for both singletons but rejected for the pair, the path between
+the ends of $e$ in $D\cup\{f\}$ gives $C_D$ on closing by $e$.
+For each subset $S$ of its unmarked edges append the pair
+$(h(D\setminus S),c(S,C_D))$ to $B_S$.
+
+Initialize counters $b_0,\ldots,b_{3^{19}-1}$ to zero. All
+iterations over pairs below are ordered, including the diagonal
+when appropriate.
+\begin{align*}
+ i\in L_{\{e\}},\ j\in L_{\{f\}}&\quad\Longrightarrow\quad b_{i+j}\gets b_{i+j}+1,\\
+ i\in L_\varnothing,\ j\in L_{\ef}&\quad\Longrightarrow\quad b_{i+j}\gets b_{i+j}-1,\\
+ (i,r),(j,s)\in B_S&\quad\Longrightarrow\quad b_{i+j+h(S)}\gets b_{i+j+h(S)}-rs.
+\end{align*}
+No ternary digit exceeds two, so these counters are exactly the
+coefficients of the difference between the sides of \eqref{eq:w}.
+The check returns the following counts.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Markers & Nonempty $B_S$ & Signed updates & Nonzero counters \\
+\midrule
+Adjacent & 443 & 110\,579\,408 & 0\\
+Disjoint & 793 & 98\,879\,260 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{seven.cpp} groups counters by their six
+leading digits. The smaller program \texttt{eight.py} checks the
+seven negative inner products directly in the original graph.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{thesis} A. Erickson.
+\href{https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/8ce5ad01-9319-4576-94d0-d74ca6d93f19/content\#page=85}{Negative correlation properties for matroids}.
+Master's thesis, University of Waterloo, 2008.
+\bibitem{erickson} A. Erickson.
+\href{https://arxiv.org/abs/1008.3660v3}{Sums of squares and negative
+correlation for spanning forests of series parallel graphs}.
+arXiv:1008.3660v3, 2011.
+\end{thebibliography}
+\noindent{\footnotesize OpenAI Codex developed the arguments and wrote
+this preprint under Mack Grenfell's direction. The accompanying finite
+checks concern polynomial coefficients. No human verification or peer
+review is claimed.}
+\end{document}
