@@ -26,13 +26,14 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{23}{27}\selectfont\bfseries An eight-vertex obstruction to\\[1pt]Wagner's forest identity\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+{\color{slate}Mack Grenfell\hfill v1.0.1 \enspace 1 January 2027\par}
 \vspace{13pt}
 \small\textbf{Abstract.}
 Wagner proposed a signed expansion of the Rayleigh difference of
 the spanning forest polynomial. We give a simple graph on eight
 vertices and eighteen edges for which the expansion is impossible.
-Seven coefficient comparisons force an odd cycle of sign reversals.
+After auxiliary comparisons fix the inner products for single detours,
+seven further coefficients force an odd cycle of sign reversals.
 The same obstruction rules out squared norms with arbitrary vector
 coefficients on the prescribed support. Eight vertices are necessary.
 The question of pairwise negative correlation for spanning forests remains open.
@@ -56,7 +57,8 @@ Wagner's proposal, stated by Erickson
 \cite[Conjecture~2.2]{erickson}, would give $\Delta_{ef}F\ge0$.
 For $S\subseteq E(G)\setminus\ef$, let $\A(S)$ consist of forests $A$
 avoiding $e,f$ such that $A\cup\ef$ has a unique cycle $C_A$, with
-$S\cup\ef\subseteq C_A$. The proposed identity is
+$S\cup\ef\subseteq C_A$. Equivalently, $A+e$ and $A+f$ are forests,
+$A+e+f$ is cyclic and its cycle contains $S$. The proposed identity is
 \begin{equation}\label{eq:w}
   \Delta_{ef}F=\sum_S w^S
     \left(\sum_{A\in\A(S)} c(S,C_A)\, w^{A\setminus S}\right)^2,
@@ -65,7 +67,9 @@ $S\cup\ef\subseteq C_A$. The proposed identity is
 Erickson proved the identity for series-parallel graphs
 \cite[Theorem~1.2]{erickson} and reported a computation for
 every simple graph through seven vertices
-\cite[Theorem~5.3.1]{thesis}.
+\cite[Theorem~5.3.1]{thesis}. Purbhoo \cite[Acknowledgements]{purbhoo}
+reports that an approach proposed by Wagner broke down on nine
+vertices, without identifying the obstruction.
 
 \begin{theorem}\label{thm:main}
 There is a simple graph on eight vertices with eighteen edges
@@ -78,9 +82,11 @@ allowing dependence on the entire forest.
 In particular $K_8$ fails, since setting other weights to zero
 restricts any identity to a subgraph. We give an elementary proof
 of the obstruction and a separate reproducible check of the sharp
-order. The restriction to the displayed monomial supports is essential
-to the argument.
+order. The argument leaves open the broader question of a sum of
+monomials times squares of arbitrary polynomials, as stated in
+\cite[Conjecture~1.3]{cr}.
 
+\newpage
 \section{Reading coefficients}
 
 Suppose the squared-norm identity holds. We first show that its
@@ -88,8 +94,10 @@ vectors have norm one and depend only on $S$ and $C_A$.
 In a coefficient of $(w^R)^2 w^D$, for disjoint $R,D$, all edges
 of $R$ must lie in both forests on either side. None can be selected
 in $S$. Thus for $R$ a forest we can delete unused edges and
-contract $R$, retaining edge labels. In the applications the marked
-edges survive as nonloops. A cycle through both markers in a contracted
+contract $R$ in both factors, retaining edge labels. Indeed, for each
+of the three acyclicity tests above, a set containing $R$ is a forest
+exactly when its image after contraction is a forest. In the applications
+the markers survive as nonloops. A cycle through both markers in a contracted
 unicyclic subgraph lifts uniquely, since its passage through each
 contracted tree is forced. On the right we keep the original vector
 labels under this correspondence.
@@ -138,6 +146,7 @@ their weights. Then
 Each eligible forest now has a unique $A$--$B$ path, and its
 vector can be indexed by that path with the two markers understood.
 
+\newpage
 \section{The cost of reversing a chain}
 
 We use the coefficient in which every ordinary edge in the
@@ -204,6 +213,7 @@ coefficient is $-2$. On the right the only possibilities are
 the two orders of the two disjoint perfect matchings. The
 scalar product for the two cycles is again $-1$.
 
+\newpage
 \section{Seven reversals}
 
 The vertices are $u,v,a_0,a_1,b_0,b_1,c_0,c_1$. Mark
@@ -246,8 +256,11 @@ chain edge in series with $f$, and the tails in series with $e$.
 This gives the marked middle-edge comparison. If $f$ is on a
 tail, suppress every unmarked tail edge in series with $e$
 or $f$. The markers then form a two-edge path from $A$ to $B$,
-and we have the opposite traversals of Section~3. In both cases
-the selection after lifting is exactly $S$. The two original
+and we have the opposite traversals of Section~3. In order, the
+reversed blocks, read without signs in the source word, are
+$ab,ac,bc,c,b,a,cba$. Thus steps $2,3,4,7$ give the marked
+$K_4$ and steps $1,5,6$ give chains of lengths $2,1,1$ respectively.
+In both cases the selection after lifting is exactly $S$. The two original
 vectors have inner product $-1$, so each is the negative of
 the other. Along \eqref{eq:words} a unit vector therefore equals
 its own negative.
@@ -255,10 +268,10 @@ its own negative.
 
 \section{The seven-vertex check}
 
-For completeness we give the sign rule and a finite check of
-minimality independent of the earlier computation.
-It suffices to consider $K_7$ with adjacent or disjoint markers,
-by deletion. Orient $e$ once and for all. Traverse $C$ minus $e$
+For simple graphs deletion reduces the check to $K_7$ with adjacent
+or disjoint markers. We use Erickson's component sign rule
+\cite[\S5.3.1]{thesis}, with fixed reference choices for each square.
+Orient $e$ once and for all. Traverse $C$ minus $e$
 from its initial to its terminal vertex. On this path select
 $S\cup\{f\}$. For each nonempty component of the selection,
 use the reference orientation from its smaller endpoint to its
@@ -277,6 +290,7 @@ the ends of $e$ in $D\cup\{f\}$ gives $C_D$ on closing by $e$.
 For each subset $S$ of its unmarked edges append the pair
 $(h(D\setminus S),c(S,C_D))$ to $B_S$.
 
+\newpage
 Initialize counters $b_0,\ldots,b_{3^{19}-1}$ to zero. All
 iterations over pairs below are ordered, including the diagonal
 when appropriate.
@@ -299,10 +313,25 @@ Disjoint & 793 & 98\,879\,260 & 0\\
 \end{tabular}
 \end{center}
 The accompanying \texttt{seven.cpp} groups counters by their six
-leading digits. The smaller program \texttt{eight.py} checks the
-seven negative inner products directly in the original graph.
+leading digits. The $2^{19}$ possible selections and two other
+products each require at most $2^{38}$ updates, so signed 64-bit
+counters suffice. The program \texttt{eight.py} derives the seven negative
+inner products in the original graph using also the coefficients for
+proper subsets of the singly occurring edges.
+
+Loops contribute nothing. For markers in distinct parallel classes,
+replace each class by one edge of weight the sum of its weights.
+Expanding \eqref{eq:w} chooses a label once for each selected class
+and independently in each factor for unselected classes. Eligibility
+excludes all other labels parallel to either marker. For parallel
+markers write $F=F_0+(w_e+w_f)T$, where $T$ counts forests separating
+their ends. Then $\Delta_{ef}F=T^2$, precisely the empty selection
+with all signs positive.
 
 \begin{thebibliography}{9}\small\raggedright
+\bibitem{cr} R. A. \c{C}i\c{c}eksiz and M. Ravichandran.
+\href{https://arxiv.org/abs/2610.00549}{Negative correlations for forests
+and the $q<1$ random cluster model}. arXiv:2610.00549, 2026.
 \bibitem{thesis} A. Erickson.
 \href{https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/8ce5ad01-9319-4576-94d0-d74ca6d93f19/content\#page=85}{Negative correlation properties for matroids}.
 Master's thesis, University of Waterloo, 2008.
@@ -310,6 +339,9 @@ Master's thesis, University of Waterloo, 2008.
 \href{https://arxiv.org/abs/1008.3660v3}{Sums of squares and negative
 correlation for spanning forests of series parallel graphs}.
 arXiv:1008.3660v3, 2011.
+\bibitem{purbhoo} K. Purbhoo.
+\href{https://arxiv.org/abs/2612.21051}{Negative correlation for
+spanning forests}. arXiv:2612.21051, 2026.
 \end{thebibliography}
 \noindent{\footnotesize OpenAI Codex developed the arguments and wrote
 this preprint under Mack Grenfell's direction. The accompanying finite

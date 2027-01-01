@@ -1,0 +1,19 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'ForestSquares.one_edge' depends on axioms: [propext, Classical.choice]
+'ForestSquares.two_edges' depends on axioms: [propext, Classical.choice]
+'ForestSquares.middle' depends on axioms: [propext, Classical.choice]
+'ForestSquares.terminal_deficits' depends on axioms: [propext, Classical.choice]
+'ForestSquares.size_and_markings' does not depend on any axioms
+'ForestSquares.contradiction' does not depend on any axioms
+'ForestSquares.Direct.graph_data' depends on axioms: [propext, Classical.choice]
+'ForestSquares.Direct.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.mem_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.terms_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.matches_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.diagonal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.saturated_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.reversal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.seven_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestSquares.Direct.no_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
